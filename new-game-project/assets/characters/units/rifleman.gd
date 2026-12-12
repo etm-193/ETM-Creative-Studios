@@ -93,7 +93,6 @@ func _on_click_area_input_event(
 	if not event is InputEventMouseButton:
 		return
 
-
 	if event.button_index != MOUSE_BUTTON_LEFT:
 		return
 
@@ -103,10 +102,12 @@ func _on_click_area_input_event(
 	if ground == null or movement_blockers == null:
 		return
 
+	var unit_manager = get_parent()
+
 	if is_selected:
-		deselect_rifleman()
+		unit_manager.deselect_unit()
 	else:
-		select_rifleman()
+		unit_manager.select_unit(self)
 
 
 func select_rifleman() -> void:
@@ -235,8 +236,13 @@ func is_cell_walkable(cell: Vector2i) -> bool:
 	) != -1:
 		return false
 
-	return true
+	# Tiles occupied by other units prevent movement.
+	var unit_manager = get_parent()
 
+	if unit_manager.is_cell_occupied(cell, ground, self):
+		return false
+
+	return true
 
 # --------------------------------------------------
 # MOUSE MOVEMENT
@@ -274,18 +280,27 @@ func try_move_to_mouse_cell() -> void:
 	if movement_path.is_empty():
 		return
 
+	var unit_manager = get_parent()
+
+	# Request permission to execute an action.
+	if not unit_manager.begin_action():
+		return
+
 	print("Calculated path: ", movement_path)
 	print("Movement steps: ", movement_path.size())
 
 	is_moving = true
 
-	deselect_rifleman()
+	unit_manager.deselect_unit()
 
 	await move_along_path(movement_path)
 
 	is_moving = false
 
 	print("Rifleman reached destination: ", target_cell)
+
+	# Restore player control.
+	unit_manager.end_action()
 
 
 

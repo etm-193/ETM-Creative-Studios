@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://p63a42tkl3v1" path="res://assets/terrain/tilesets/kenney_rpg-urban-pack/Tilemap/tilemap.png" id="1_xavwn"]
 [ext_resource type="TileSet" uid="uid://cuxt7m4y53ieg" path="res://assets/terrain/tilesets/kenney_rpg-urban-pack/kenny_urban_tileset.tres" id="2_hww14"]
 [ext_resource type="PackedScene" uid="uid://bqidk1x70p7g7" path="res://assets/characters/rifleman.tscn" id="3_hww14"]
+[ext_resource type="Script" uid="uid://cyro80o5ibar7" path="res://assets/terrain/maps/unit_manager.gd" id="3_tadt7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0e48y"]
 texture = ExtResource("1_xavwn")
@@ -579,9 +580,13 @@ tile_map_data = PackedByteArray("AAABABQAAAAAAAQAAAABABUAAAAAAAQAAAACABQAAAABAAQ
 tile_set = ExtResource("2_hww14")
 
 [node name="Units" type="Node2D" parent="." unique_id=11647448]
+script = ExtResource("3_tadt7")
 
 [node name="Rifleman" parent="Units" unique_id=1266865911 instance=ExtResource("3_hww14")]
 position = Vector2(24, 13)
+
+[node name="Rifleman2" parent="Units" unique_id=610765375 instance=ExtResource("3_hww14")]
+position = Vector2(40, 13)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1719486457]
 position = Vector2(184, 152)
